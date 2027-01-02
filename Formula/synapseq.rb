@@ -1,7 +1,7 @@
 class Synapseq < Formula
   desc "Text-Driven Audio Sequencer for Brainwave Entrainment"
   homepage "https://github.com/synapseq-foundation/synapseq"
-  version "4.44.0"
+  version "4.45.0"
   license "GPL-3.0-or-later"
 
   base_url = "https://github.com/synapseq-foundation/synapseq/releases/download/v#{version}"
@@ -9,17 +9,17 @@ class Synapseq < Formula
   if OS.mac?
     if Hardware::CPU.arm?
       url "#{base_url}/synapseq-v#{version}-macos-arm64.tar.gz"
-      sha256 "c5e0074f91b5f56b9a973724d573ef737a1f4bda4fa6e81b7e4951efc003f63e"
+      sha256 "7c2602ecadc6b836b8cd3dbecdfecb42fd973eb0fcb6a2a663e988dc2427a3f1"
     else
       odie "SynapSeq is only available for macOS ARM64 (Apple Silicon)."
     end
   elsif OS.linux?
     if Hardware::CPU.arm?
       url "#{base_url}/synapseq-v#{version}-linux-arm64.tar.gz"
-      sha256 "9dc84b2fd37f4c0e39a2e89ebe231d01a099d0f7c5f5be687a68a136e637c04f"
+      sha256 "9d6ea2b68bf94e072b11aeccad26d1cb01e86e94a00d718d3e3aaa6e0e6eb6a6"
     elsif Hardware::CPU.intel?
       url "#{base_url}/synapseq-v#{version}-linux-amd64.tar.gz"
-      sha256 "f38938eba98b0e1d806ee1fa70ef4946f47de14d9fd49e38c8a3f6bf52d835c5"
+      sha256 "82e74ae07be91bcf31c8a57fc532bd6e5fb47b77bee1e294c62fcea0ba7c914b"
     else
       odie "Unsupported Linux architecture for SynapSeq."
     end
